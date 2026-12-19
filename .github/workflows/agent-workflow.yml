@@ -1,0 +1,46 @@
+name: Agent Workflow
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  agent:
+    name: Run agent workflow
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Prepare workflow
+        shell: bash
+        run: |
+          echo "Preparing agent workflow..."
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Ref: $GITHUB_REF"
+          echo "SHA: $GITHUB_SHA"
+          echo "Runner: $RUNNER_OS"
+
+      - name: Gather repository context
+        shell: bash
+        run: |
+          echo "Repository files:"
+          find . -maxdepth 3 -type f \
+            -not -path "./.git/*" \
+            -not -path "./.git" \
+            | sort
+
+      - name: Validate repository
+        shell: bash
+        run: |
+          test -f README.md
+          test -f .github/workflows/agent-workflow.yml
+          echo "Starter agent workflow validation passed."
