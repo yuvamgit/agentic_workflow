@@ -32,7 +32,7 @@ safe-outputs:
   create-issue:
     title-prefix: "[repo-status] "
     labels: [report, daily-status]
-    close-older-issues: true
+    close-older-issues: false
 source: githubnext/agentics/workflows/repo-status.md@main
 source-sha: "139fa09ef17cde4135e696ff8e7af09bc5ddfa6e"
 ---
@@ -59,3 +59,4 @@ Create an upbeat daily status report for the repo as a GitHub issue.
 1. Gather recent activity from the repository
 2. Study the repository, its issues and its pull requests
 3. Create a new GitHub issue with your findings and insights
+4. Highlights, Risks, and Next Steps
